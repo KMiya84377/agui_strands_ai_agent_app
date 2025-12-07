@@ -1,0 +1,4 @@
+.vscode
+agent/__pycache__
+agent/.venv
+frontend/node_modules
