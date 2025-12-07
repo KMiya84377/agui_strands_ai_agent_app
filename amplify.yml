@@ -1,0 +1,40 @@
+version: 1
+appRoot: .
+env:
+  variables:
+    AMPLIFY_DIFF_DEPLOY: false
+    NAME_PREFIX: vite-agentcore-app-dev3
+backend:
+  phases:
+    preBuild:
+      commands:
+        # Lambdaの依存ライブラリをインストール
+        - cd frontend/amplify/functions/copilotkit
+        - npm ci --cache .npm --prefer-offline
+        - cd ../../../
+    build:
+      commands:
+        # Amplifyのバックエンドをデプロイ
+        - ls
+        - npm ci --cache .npm --prefer-offline
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd frontend
+        - ls
+        - npm ci
+    build:
+      commands:
+        - npm run build
+        - ls
+  artifacts:
+    baseDirectory: frontend/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - frontend/node_modules/**/*
+      - frontend/dist/**/*
