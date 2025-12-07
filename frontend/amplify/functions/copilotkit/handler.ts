@@ -27,13 +27,11 @@ const fullUrl = `${BEDROCK_AGENT_CORE_ENDPOINT_URL}/runtimes/${encodeURIComponen
 console.log("fullUrl:", fullUrl);
 
 app.post('/copilotkit', async (c) => {
-  console.log("/copilotkit start")
   
   const accessToken = c.req.header('x-access-token');
   if (!accessToken) {
     throw new Error('Missing access token');
   }
-  console.log("token:", accessToken)
 
   const runtime = new CopilotRuntime({
     agents: {
