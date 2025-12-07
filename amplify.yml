@@ -19,7 +19,6 @@ frontend:
   phases:
     preBuild:
       commands:
-        - cd frontend
         - ls
         - npm ci
     build:
