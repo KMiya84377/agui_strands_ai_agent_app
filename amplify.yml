@@ -1,9 +1,5 @@
 version: 1
 appRoot: .
-env:
-  variables:
-    AMPLIFY_DIFF_DEPLOY: false
-    NAME_PREFIX: vite-agentcore-app-dev3
 backend:
   phases:
     preBuild:
